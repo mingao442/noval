@@ -7,12 +7,15 @@ import io.github.xxyopen.novel.news.service.NewsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -47,4 +50,13 @@ public class NewsController {
         @Parameter(description = "新闻ID") @PathVariable Long id) {
         return newsService.getNews(id);
     }
+    /**
+     * 导出新闻信息接口
+     */
+    @Operation(summary = "导出所有新闻信息接口")
+    @GetMapping("/export")
+    public RestResp<NewsInfoRespDto> exportNews(HttpServletResponse response){
+       return newsService.export(response);
+    }
+
 }

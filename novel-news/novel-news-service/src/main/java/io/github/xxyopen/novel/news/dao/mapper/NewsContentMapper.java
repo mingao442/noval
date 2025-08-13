@@ -14,4 +14,5 @@ import io.github.xxyopen.novel.news.dao.entity.NewsContent;
  */
 public interface NewsContentMapper extends BaseMapper<NewsContent> {
 
+    int count();
 }

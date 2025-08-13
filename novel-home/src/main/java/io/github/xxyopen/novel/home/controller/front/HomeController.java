@@ -44,6 +44,7 @@ public class HomeController {
     @GetMapping("friend_Link/list")
     public RestResp<List<HomeFriendLinkRespDto>> listHomeFriendLinks() {
         return homeService.listHomeFriendLinks();
+
     }
 
 }

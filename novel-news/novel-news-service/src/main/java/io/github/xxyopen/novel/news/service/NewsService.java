@@ -1,7 +1,10 @@
 package io.github.xxyopen.novel.news.service;
 
+import com.baomidou.mybatisplus.extension.service.IService;
 import io.github.xxyopen.novel.common.resp.RestResp;
+import io.github.xxyopen.novel.news.dao.entity.NewsInfo;
 import io.github.xxyopen.novel.news.dto.resp.NewsInfoRespDto;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.util.List;
 
@@ -11,7 +14,7 @@ import java.util.List;
  * @author xiongxiaoyang
  * @date 2022/5/14
  */
-public interface NewsService {
+public interface NewsService extends IService<NewsInfo> {
 
     /**
      * 最新新闻列表查询
@@ -27,4 +30,6 @@ public interface NewsService {
      * @return 新闻信息
      */
     RestResp<NewsInfoRespDto> getNews(Long id);
+
+    RestResp<NewsInfoRespDto> export(HttpServletResponse response);
 }
